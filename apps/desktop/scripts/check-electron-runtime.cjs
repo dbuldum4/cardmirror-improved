@@ -18,19 +18,19 @@ if (!process.versions.electron) {
     assert.equal(process.versions.electron, pkg.build.electronVersion);
   }
   // This is a conservative full-Node-and-V8-update gate, not a per-CVE exposure test.
-  // Electron 45 uses Chromium 156's already-fixed Brotli implementation even
-  // though its Node version predates the October security release. Application HTTP
-  // now uses Chromium too; the embedded Node TLS API remains affected below.
-  // Independently, Electron 43/44/45 bundle V8 15.0/15.2/15.6 which are affected by
-  // CVE-2026-143945 (JSON.parse() memory corruption, fixed upstream in V8 commit
-  // c00d450dc609, Node 26.15.1, and Electron PRs #56392/#56393/#56394).
-  const patchedNode = { 22: [23, 4], 24: [22, 1], 26: [15, 1] };
+  // Electron 45.8.1 embeds Node 24.24.0 (satisfying the December 9, 2026 Node floor)
+  // and Chromium 156's already-fixed Brotli implementation, while application HTTP
+  // also routes through Chromium. Independently, Electron 43/44/45 bundle V8
+  // 15.0/15.2/15.6 which are affected by CVE-2026-143945 (JSON.parse() memory
+  // corruption, fixed upstream in V8 commit c00d450dc609, Node 26.15.1, and
+  // Electron PRs #56392/#56393/#56394).
+  const patchedNode = { 22: [24, 0], 24: [24, 0], 26: [15, 1] };
   const [major, minor, patch] = process.versions.node.split('-')[0].split('.').map(Number);
   const floor = patchedNode[major];
   const nodeHasOctoberFixes = Boolean(floor) && (minor > floor[0] || (minor === floor[0] && patch >= floor[1]));
   if (!nodeHasOctoberFixes) {
     // Development checks disclose exposure; publishing must use the strict gate.
-    console.log(`::warning::Electron ${process.versions.electron} embeds Node ${process.versions.node}, which predates the required Node security floor (22.23.4+, 24.22.1+, or 26.15.1+; application HTTP mitigated via Chromium; embedded Node APIs remain unpatched). Upgrade Electron once a release embeds a patched runtime.`);
+    console.log(`::warning::Electron ${process.versions.electron} embeds Node ${process.versions.node}, which predates the required Node security floor (22.24.0+, 24.24.0+, or 26.15.1+; application HTTP mitigated via Chromium; embedded Node APIs remain unpatched). Upgrade Electron once a release embeds a patched runtime.`);
   }
   const patchedElectronJsonParse = { 43: [10, 1], 44: [13, 3], 45: [8, 2] };
   const [eMajor, eMinor, ePatch] = process.versions.electron.split('-')[0].split('.').map(Number);

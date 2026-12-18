@@ -29,7 +29,7 @@
     "appId": "io.github.dbuldum4.cardmirror-advanced",
     "productName": "CardMirror Advanced",
     "executableName": "cardmirror-advanced",
-    "electronVersion": "45.0.0",
+    "electronVersion": "45.8.1",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -163,13 +163,13 @@
     "afterSign": "scripts/sign-mac.js"
   },
   "dependencies": {
-    "electron-updater": "^6.8.3",
+    "electron-updater": "^6.8.11",
     "koffi": "^3.0.2"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",
-    "electron": "45.0.0",
-    "electron-builder": "26.15.3",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
     "sherpa-onnx-node": "1.13.7",
     "typescript": "^5.7.2",
     "wait-on": "^8.0.1"
@@ -182,9 +182,22 @@
     "url": "https://github.com/dbuldum4/cardmirror-advanced/issues"
   },
   "overrides": {
-    "sprintf-js": "file:vendor/sprintf-js"
+    "sprintf-js": "file:vendor/sprintf-js",
+    "@electron/asar": "^4.3.4",
+    "@electron/universal": "^3.0.6",
+    "tar": "^8.1.9",
+    "app-builder-lib": {
+      "semver": "^7.8.6",
+      "minimatch": "^11.0.8"
+    },
+    "electron-updater": {
+      "semver": "^7.8.6"
+    },
+    "temp": {
+      "rimraf": "^6.1.4"
+    }
   },
   "engines": {
-    "node": "^22.23.4 || ^24.22.1 || ^26.15.1"
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.1"
   }
 }

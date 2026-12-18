@@ -36,15 +36,17 @@ is provided by this fork.
 
 ## Known embedded runtime exposure
 
-The pinned Electron 45.0.0 embeds Node 24.22.0 and V8 15.6.75.19. Direct probes
-reproduce the non-canonical IP hostname-check bypasses in its Node TLS API. That
-demonstrates an affected embedded API, not an end-to-end exploit of CardMirror.
-The full Node security floor is 22.23.4+, 24.22.1+, or 26.15.1+ (Node 26.15.1
+The pinned Electron 45.8.1 embeds Node 24.24.0 (upgraded from Electron 45.0.0 /
+Node 24.22.0, fixing the October, November, and December 9, 2026 Node.js CVEs
+including the TLS non-canonical IP hostname-check bypasses, plus two months of
+Chromium CVEs) and V8 15.6.75.113.
+The full Node security floor is 22.24.0+, 24.24.0+, or 26.15.1+ (Node 26.15.1
 fixes CVE-2026-143945, a critical `JSON.parse()` memory corruption flaw in V8).
-Electron 45's embedded V8 15.6 is also missing upstream V8 commit `c00d450dc609`
-until an Electron release containing PR #56392 (`45.8.2+`) is published; the
-`--require-patched-node` release gate in `check-electron-runtime.cjs` blocks
-publishing until both the Node and V8 fixes are present.
+While Electron 45.8.1 now satisfies the Node 24.24.0 security floor, its
+embedded V8 15.6.75.113 still awaits Electron 45.8.2 with PR #56392 (upstream V8
+commit `c00d450dc609`); the `--require-patched-node` release gate in
+`check-electron-runtime.cjs` continues to block publishing until Electron
+`45.8.2+` is published and both the Node and V8 fixes are present.
 
 Correction to the original assessment: the Node version alone does not establish
 Brotli CVE-2026-111497 exposure. Electron's

@@ -31,8 +31,8 @@ compatible with CardMirror.
 
 ## Development
 
-Use a patched Node.js release: **22.23.4+, 24.22.1+, or 26.15.1+** within those
-supported release lines. `.node-version` selects Node 22.23.4. Git is required for
+Use a patched Node.js release: **22.24.0+, 24.24.0+, or 26.15.1+** within those
+supported release lines. `.node-version` selects Node 22.24.0. Git is required for
 the reproducible collaboration dependency patch.
 
 ```sh
@@ -109,12 +109,14 @@ unsigned preview, so Windows may show a publisher warning. It preserves the
 editor UI and routes desktop HTTP through Chromium while the full embedded Node
 update is pending. This is a test artifact, not a verified installer release.
 
-**Desktop release gate:** Electron 45.0.0 currently embeds Node 24.22.0, below
-the October 2026 Node security fixes. Development checks report this honestly;
-release commands and workflows refuse to publish until a patched Electron
-runtime is pinned. See [SECURITY.md](./SECURITY.md).
-The preview mitigation avoids Node's HTTP client stack without claiming to
-patch every embedded Node API.
+**Desktop release gate:** Electron 45.8.1 embeds Node 24.24.0 (meeting the
+December 2026 Node.js security floor) and updated Chromium security fixes, while
+its embedded V8 15.6.75.113 still awaits Electron 45.8.2+ with PR #56392
+(`c00d450dc609`, CVE-2026-143945). Development checks report this honestly;
+release commands and workflows refuse to publish until Electron 45.8.2+ is
+pinned. See [SECURITY.md](./SECURITY.md).
+The desktop Chromium network transport avoids Node's HTTP client stack without
+claiming to patch every embedded V8 or native API.
 
 ## Collaboration and optional services
 
