@@ -31,7 +31,7 @@ compatible with CardMirror.
 
 ## Development
 
-Use a patched Node.js release: **22.23.4+, 24.22.1+, or 26.12.1+** within those
+Use a patched Node.js release: **22.23.4+, 24.22.1+, or 26.15.1+** within those
 supported release lines. `.node-version` selects Node 22.23.4. Git is required for
 the reproducible collaboration dependency patch.
 
